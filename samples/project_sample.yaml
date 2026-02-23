@@ -1,0 +1,26 @@
+# vibe-promptgen project 샘플
+# 프로젝트별 값을 정의합니다. profile 값을 덮어씁니다.
+# (*) 표시 항목은 필수 입력입니다.
+# 사용법: vibe-promptgen generate --profile profile.yaml --project project.yaml
+
+doc_meta:
+  doc_title: "내 프로젝트 개발 프로세스 정의서"
+  scope: "MVP v1.0 개발 범위"
+
+context:
+  product_one_liner: "여기에 제품 한줄 설명 (*)  예: 실시간 협업 문서 편집기"
+  core_scenarios:  # (*) 최소 2개
+    - "사용자가 문서를 생성한다"
+    - "사용자가 문서를 공유한다"
+  quality_bars: "응답시간 < 200ms, 가용성 99.9%"
+  top_risks:  # (*) 최소 2개
+    - "동시 편집 충돌"
+    - "데이터 유실"
+
+tech:
+  tech_stack: "Python 3.12, FastAPI, PostgreSQL, React 18 (*)"
+  deployment: "Docker + AWS ECS (*)"
+  envs:  # (*) dev 포함 필수
+    - dev
+    - staging
+    - prod

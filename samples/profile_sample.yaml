@@ -1,0 +1,32 @@
+# vibe-promptgen profile 샘플
+# 팀 기본값을 정의합니다. 프로젝트별 값은 project.yaml에서 덮어씁니다.
+# 사용법: vibe-promptgen generate --profile profile.yaml --project project.yaml
+
+doc_meta:
+  audience: "개발팀 (백엔드 + 프론트엔드)"
+  work_mode: "바이브코딩 (Claude Code 활용)"
+
+tech:
+  git_strategy: "GitHub Flow (main + feature branches)"
+  cicd_tools: "GitHub Actions"
+
+claude_rules:
+  do_dont: |
+    DO: 단일 책임 함수, 테스트 먼저, 커밋 메시지에 이슈 번호
+    DON'T: 500줄 이상 파일, any 타입, console.log 방치
+  task_slicing_rule: "하나의 PR은 하나의 기능/버그만 포함"
+  quality_gates: "lint + unit test + type check 통과 필수"
+  experiment_vs_product: "실험은 experiment/ 브랜치, 프로덕션은 main 기준"
+  observability_rules: "구조화 로깅 필수, 에러는 Sentry 연동"
+
+policies:
+  decision_policy: "ADR로 기록, 72시간 내 리뷰"
+  review_policy: "최소 1인 승인, 셀프머지 금지"
+  security_policy: "시크릿은 환경변수, 의존성 주간 스캔"
+
+template_styles:
+  issue_template_style: "문제/원인/해결 3단 구조"
+  adr_template_style: "상태/컨텍스트/결정/결과 4단 구조"
+  pr_template_style: "변경사항/테스트/체크리스트"
+  test_plan_style: "시나리오/기대결과/실행조건"
+  release_template_style: "버전/변경로그/롤백 계획"
